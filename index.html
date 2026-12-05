@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description"
+    content="Documentação do MILKIA: simulação de cenários, análise de sensibilidade e integração com o RuFaS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MILKIA Docs">
+  <meta property="og:description"
+    content="Documentação do MILKIA: simulação de cenários, análise de sensibilidade e integração com o RuFaS.">
+  <title>MILKIA Docs — Simulação com RuFaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/README.md" aria-label="MILKIA documentação">
+        <span class="brand-mark">🐮</span>
+        <span><b>MILKIA</b><small>DOCUMENTAÇÃO</small></span>
+      </a>
+      <button class="search-trigger" id="searchTrigger"><span class="search-icon">⌕</span><span>Buscar na
+          documentação</span><kbd>⌘ K</kbd></button>
+      <div class="side-label">GUIA</div>
+      <nav id="nav" aria-label="Navegação da documentação"></nav>
+      <div class="sidebar-bottom">
+        <div class="version-dot"></div><span>Projeto MILKIA · Frente T1</span>
+        <a class="repo-link" href="https://github.com/pietroago/MilkIA-Website" target="_blank" rel="noreferrer"
+          aria-label="Abrir repositório da documentação no GitHub"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg><span>Repositório da documentação</span></a>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button id="menuToggle" class="icon-button mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumbs"><span>Documentação</span><i>/</i><b id="crumb">Visão geral</b></div>
+        <div class="top-actions"><a class="github-link" href="https://github.com/pietroago/MilkIA-Website"
+            target="_blank" rel="noreferrer" aria-label="Abrir repositório da documentação no GitHub"><svg
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 0 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg></a></div>
+      </header>
+      <div class="reading-layout">
+        <article id="content" class="content"></article>
+        <aside class="toc-wrap">
+          <div class="toc-title">NESTA PÁGINA</div>
+          <nav id="toc"></nav>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>Feito para pesquisa e decisão mais informada.</span><span>Conteúdo em português
+          · MILKIA</span></footer>
+    </main>
+  </div>
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-dialog">
+      <div class="search-input-wrap"><span>⌕</span><input id="searchInput" type="search"
+          placeholder="Buscar páginas e assuntos…" autocomplete="off"><kbd>ESC</kbd></div>
+      <div id="searchResults" class="search-results">
+        <p class="search-hint">Pesquise por instalação, sensibilidade, resultados...</p>
+      </div>
+      <div class="search-foot"><span>↑↓ navegar</span><span>↵ abrir</span></div>
+    </div>
+  </div>
+  <script src="app.js?v=6"></script>
+</body>
+
+</html>
